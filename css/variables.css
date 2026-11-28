@@ -7,6 +7,12 @@
   --color-bg: #ffffff;
   --color-border: #dddddd;
   --color-link: #0077cc;
+  --color-text-muted: #6b7384;
+
+  /* Hinweis-Farben (z. B. Umzugshinweis) */
+  --color-notice: #f2b544;          /* Akzent: Streifen + Badge */
+  --color-notice-contrast: #3a2a05; /* Text auf --color-notice */
+  --color-notice-text: #8a6410;     /* Hinweis-Text auf weißem Grund */
 
   /* Basis-Abstände */
   --space-xs: 0.25rem;   /*  4px */

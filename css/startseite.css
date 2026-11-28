@@ -136,6 +136,68 @@ button.tile{
     font-size: 0.95rem;
 }
 
+/* ---------- Umzugshinweis ----------
+   Sitzt in .tiles vor .tiles-wrapper (überlappt das Foto wie die Kacheln).
+   Mobile: alles untereinander. Desktop: 2 Zeilen (siehe Media Query unten).
+   ------------------------------------ */
+
+.umzug-hinweis{
+    --umzug-stripe: 6px;
+
+    position: relative;
+    z-index: 11;
+    margin-bottom: var(--space-sm);
+    padding: var(--space-md) 1.25rem var(--space-md) calc(1.25rem + var(--umzug-stripe));
+
+    background: var(--color-bg);
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    box-shadow: inset var(--umzug-stripe) 0 0 var(--color-notice), var(--shadow-sm);
+
+    color: var(--color-primary-dark);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.umzug-hinweis__badge{
+    display: inline-block;
+    margin-bottom: var(--space-sm);
+    padding: 0.1rem 0.6rem;
+
+    background: var(--color-notice);
+    color: var(--color-notice-contrast);
+    border-radius: var(--border-radius);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.umzug-hinweis__title{
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.umzug-hinweis__line{
+    display: block;
+}
+
+.umzug-hinweis__meta{
+    margin-top: var(--space-sm);
+    color: var(--color-text-muted);
+}
+
+/* Zusatzzeile im Standort-Panel */
+.startseite-section .tile-panel .kontakt-item .kontakt-hinweis{
+    margin-top: var(--space-sm);
+    color: var(--color-notice-text);
+}
+
+.startseite-section .tile-panel .kontakt-item .kontakt-hinweis strong{
+    font-weight: 600;
+}
+
 /* ---------- Panel-Inhalt (Kontakt allgemein) ---------- */
 
 .startseite-section .tile-panel .kontakt-item{
@@ -356,5 +418,49 @@ button.tile{
     .tiles-wrapper > .tile-group:nth-child(2) > .tile{
         pointer-events: none;
         cursor: default;
+    }
+
+    /* Umzugshinweis: Badge links, Text rechts in 2 Zeilen */
+    .umzug-hinweis{
+        display: flex;
+        align-items: center;
+        gap: var(--space-md) 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .umzug-hinweis__badge{
+        flex: 0 0 auto;
+        margin-bottom: 0;
+    }
+
+    .umzug-hinweis__body{
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .umzug-hinweis__title,
+    .umzug-hinweis__line{
+        display: inline;
+    }
+
+    .umzug-hinweis__title{
+        font-size: inherit;
+    }
+
+    .umzug-hinweis__title::after{
+        content: ":";
+    }
+
+    /* Trenner als ::after, damit der HTML-Zeilenumbruch das Leerzeichen liefert */
+    .umzug-hinweis__main .umzug-hinweis__line:not(:last-child)::after{
+        content: ",";
+    }
+
+    .umzug-hinweis__meta{
+        margin-top: 0;
+    }
+
+    .umzug-hinweis__meta .umzug-hinweis__line:not(:last-child)::after{
+        content: " ·";
     }
 }
